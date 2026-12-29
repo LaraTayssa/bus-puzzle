@@ -1,0 +1,30 @@
+/** Fase 29 */
+export default {
+  name: 'Labirinto',
+  tip: 'Canteiros por toda parte: só algumas rotas existem',
+  cols: 7,
+  rows: 8,
+  docks: 4,
+  obstacles: [[1, 1], [1, 5], [3, 3], [4, 3], [6, 1], [6, 5]],
+  buses: [
+    { id: 'b1', color: 'red', dir: 'down', length: 3, row: 3, col: 0 },
+    { id: 'b2', color: 'blue', dir: 'right', length: 2, row: 7, col: 0 },
+    { id: 'b3', color: 'yellow', dir: 'right', length: 2, row: 7, col: 5 },
+    { id: 'b4', color: 'purple', dir: 'up', length: 2, row: 6, col: 2 },
+    { id: 'b5', color: 'blue', dir: 'down', length: 2, row: 6, col: 3 },
+    { id: 'b6', color: 'yellow', dir: 'right', length: 3, row: 0, col: 1 },
+    { id: 'b7', color: 'purple', dir: 'right', length: 2, row: 0, col: 5 },
+    { id: 'b8', color: 'green', dir: 'down', length: 2, row: 0, col: 4 },
+    { id: 'b9', color: 'green', dir: 'left', length: 2, row: 2, col: 4 },
+    { id: 'b10', color: 'red', dir: 'right', length: 2, row: 5, col: 2 },
+    { id: 'b11', color: 'orange', dir: 'down', length: 2, row: 5, col: 4 },
+    { id: 'b12', color: 'blue', dir: 'right', length: 2, row: 4, col: 4 },
+    { id: 'b13', color: 'red', dir: 'left', length: 2, row: 2, col: 1 },
+    { id: 'b14', color: 'orange', dir: 'up', length: 2, row: 1, col: 0 },
+  ],
+  queues: [
+    [['green', 2], ['yellow', 4], ['red', 2], ['blue', 2], ['green', 2], ['red', 2], ['purple', 4], ['blue', 4]],
+    [['purple', 4], ['blue', 2], ['red', 2], ['orange', 4], ['blue', 2], ['red', 2], ['yellow', 3]],
+    [['red', 2], ['green', 2], ['blue', 2], ['orange', 2], ['green', 2], ['orange', 2], ['red', 4], ['yellow', 3]],
+  ],
+}

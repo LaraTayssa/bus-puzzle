@@ -1,0 +1,6 @@
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import './styles/base.css';
+@import './styles/hud.css';
+@import './styles/screens.css';
+@import './styles/map.css';

@@ -1,0 +1,31 @@
+/** Fase 22 */
+export default {
+  name: 'Formigueiro',
+  tip: 'Muitos micros: pense em grupos de cores, não em um por um',
+  cols: 6,
+  rows: 7,
+  docks: 4,
+  buses: [
+    { id: 'b1', color: 'green', dir: 'left', length: 2, row: 3, col: 4 },
+    { id: 'b2', color: 'red', dir: 'up', length: 2, row: 3, col: 1 },
+    { id: 'b3', color: 'blue', dir: 'down', length: 2, row: 2, col: 3 },
+    { id: 'b4', color: 'yellow', dir: 'up', length: 2, row: 1, col: 1 },
+    { id: 'b5', color: 'red', dir: 'left', length: 2, row: 0, col: 0 },
+    { id: 'b6', color: 'green', dir: 'right', length: 2, row: 6, col: 2 },
+    { id: 'b7', color: 'blue', dir: 'right', length: 2, row: 4, col: 3 },
+    { id: 'b8', color: 'red', dir: 'left', length: 2, row: 5, col: 2 },
+    { id: 'b9', color: 'purple', dir: 'down', length: 2, row: 5, col: 5 },
+    { id: 'b10', color: 'yellow', dir: 'down', length: 2, row: 5, col: 4 },
+    { id: 'b11', color: 'yellow', dir: 'up', length: 2, row: 0, col: 3 },
+    { id: 'b12', color: 'orange', dir: 'left', length: 2, row: 5, col: 0 },
+    { id: 'b13', color: 'orange', dir: 'up', length: 2, row: 1, col: 2 },
+    { id: 'b14', color: 'blue', dir: 'up', length: 2, row: 1, col: 5 },
+    { id: 'b15', color: 'green', dir: 'right', length: 2, row: 0, col: 4 },
+    { id: 'b16', color: 'purple', dir: 'left', length: 2, row: 6, col: 0 },
+  ],
+  queues: [
+    [['orange', 2], ['purple', 4], ['red', 4], ['blue', 2], ['orange', 2], ['blue', 2], ['green', 4]],
+    [['yellow', 4], ['red', 2], ['orange', 2], ['yellow', 4], ['green', 2], ['orange', 2], ['yellow', 2], ['red', 4]],
+    [['green', 4], ['red', 2], ['blue', 4], ['green', 2], ['purple', 4], ['yellow', 2], ['blue', 4]],
+  ],
+}

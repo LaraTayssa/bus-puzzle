@@ -1,0 +1,30 @@
+/** Fase 27 */
+export default {
+  name: 'Arco-íris',
+  tip: 'Sete cores para quatro plataformas',
+  cols: 7,
+  rows: 7,
+  docks: 4,
+  buses: [
+    { id: 'b1', color: 'teal', dir: 'down', length: 2, row: 0, col: 4 },
+    { id: 'b2', color: 'yellow', dir: 'right', length: 2, row: 2, col: 3 },
+    { id: 'b3', color: 'red', dir: 'left', length: 3, row: 6, col: 4 },
+    { id: 'b4', color: 'yellow', dir: 'left', length: 3, row: 6, col: 1 },
+    { id: 'b5', color: 'purple', dir: 'right', length: 2, row: 2, col: 5 },
+    { id: 'b6', color: 'blue', dir: 'right', length: 2, row: 3, col: 3 },
+    { id: 'b7', color: 'green', dir: 'left', length: 3, row: 4, col: 4 },
+    { id: 'b8', color: 'red', dir: 'up', length: 2, row: 4, col: 1 },
+    { id: 'b9', color: 'teal', dir: 'down', length: 2, row: 4, col: 0 },
+    { id: 'b10', color: 'green', dir: 'right', length: 2, row: 5, col: 3 },
+    { id: 'b11', color: 'orange', dir: 'right', length: 2, row: 3, col: 5 },
+    { id: 'b12', color: 'purple', dir: 'up', length: 2, row: 1, col: 2 },
+    { id: 'b13', color: 'blue', dir: 'left', length: 2, row: 2, col: 0 },
+    { id: 'b14', color: 'orange', dir: 'left', length: 3, row: 0, col: 1 },
+  ],
+  queues: [
+    [['green', 2], ['red', 2], ['green', 4], ['yellow', 3], ['orange', 6]],
+    [['blue', 4], ['green', 2], ['purple', 2], ['yellow', 3], ['red', 3], ['teal', 4]],
+    [['green', 2], ['red', 2], ['teal', 2], ['purple', 6], ['red', 3]],
+    [['orange', 4], ['teal', 2], ['yellow', 4], ['blue', 4]],
+  ],
+}

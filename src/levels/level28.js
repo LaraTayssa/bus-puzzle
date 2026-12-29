@@ -1,0 +1,32 @@
+/** Fase 28 */
+export default {
+  name: 'Engarrafamento',
+  tip: 'Quase ninguém consegue sair: cuide de cada abertura',
+  cols: 7,
+  rows: 8,
+  docks: 4,
+  buses: [
+    { id: 'b1', color: 'yellow', dir: 'down', length: 2, row: 2, col: 4 },
+    { id: 'b2', color: 'green', dir: 'left', length: 2, row: 5, col: 4 },
+    { id: 'b3', color: 'red', dir: 'left', length: 2, row: 4, col: 3 },
+    { id: 'b4', color: 'blue', dir: 'up', length: 2, row: 3, col: 1 },
+    { id: 'b5', color: 'yellow', dir: 'left', length: 2, row: 0, col: 0 },
+    { id: 'b6', color: 'green', dir: 'left', length: 2, row: 7, col: 4 },
+    { id: 'b7', color: 'orange', dir: 'up', length: 2, row: 4, col: 2 },
+    { id: 'b8', color: 'yellow', dir: 'left', length: 2, row: 6, col: 4 },
+    { id: 'b9', color: 'blue', dir: 'right', length: 2, row: 1, col: 2 },
+    { id: 'b10', color: 'purple', dir: 'down', length: 2, row: 0, col: 6 },
+    { id: 'b11', color: 'purple', dir: 'down', length: 3, row: 1, col: 0 },
+    { id: 'b12', color: 'orange', dir: 'down', length: 2, row: 2, col: 6 },
+    { id: 'b13', color: 'red', dir: 'up', length: 2, row: 3, col: 5 },
+    { id: 'b14', color: 'blue', dir: 'down', length: 3, row: 4, col: 6 },
+    { id: 'b15', color: 'purple', dir: 'left', length: 3, row: 6, col: 1 },
+    { id: 'b16', color: 'red', dir: 'left', length: 3, row: 7, col: 0 },
+    { id: 'b17', color: 'green', dir: 'up', length: 3, row: 0, col: 5 },
+  ],
+  queues: [
+    [['yellow', 4], ['blue', 3], ['purple', 4], ['red', 7], ['green', 2], ['red', 2], ['orange', 2]],
+    [['purple', 6], ['red', 3], ['yellow', 2], ['blue', 2], ['green', 8], ['red', 2], ['yellow', 4]],
+    [['orange', 2], ['blue', 3], ['yellow', 2], ['blue', 4], ['green', 4], ['blue', 2], ['orange', 4], ['purple', 6]],
+  ],
+}
