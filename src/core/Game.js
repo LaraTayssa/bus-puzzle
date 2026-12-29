@@ -285,8 +285,8 @@ export class Game {
   async #win() {
     this.state = 'won'
     this.#select(null)
-    const coins = GAME.coins.win + GAME.coins.perLife * this.lives
-    this.save.completeLevel(this.levelIndex, { coins, stars: this.lives })
+    const reward = GAME.coins.win + GAME.coins.perLife * this.lives
+    const coins = this.save.completeLevel(this.levelIndex, { coins: reward, stars: this.lives })
     const result = {
       coins,
       stars: this.lives,

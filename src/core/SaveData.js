@@ -39,13 +39,19 @@ export class SaveData {
     return total - 1
   }
 
+  /**
+   * Registra a vitória e devolve quantas moedas foram ganhas: a recompensa só vale na
+   * primeira conclusão. Repetir a fase ainda pode melhorar as estrelas.
+   */
   completeLevel(index, { coins, stars }) {
-    this.data.coins += coins
+    const earned = this.starsOf(index) ? 0 : coins
+    this.data.coins += earned
     this.data.stars[index] = Math.max(this.starsOf(index), stars)
     try {
       localStorage.setItem(KEY, JSON.stringify(this.data))
     } catch {
       /* sem persistência nesta sessão */
     }
+    return earned
   }
 }
