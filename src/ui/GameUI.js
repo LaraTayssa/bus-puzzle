@@ -21,6 +21,7 @@ export class GameUI {
   constructor(root, events, save, actions) {
     this.root = root
     this.actions = actions
+    this.events = events
     root.innerHTML = template()
     this.el = Object.fromEntries(
       [...root.querySelectorAll('[data-el]')].map((node) => [node.dataset.el, node]),
@@ -150,6 +151,7 @@ export class GameUI {
   showMap() {
     this.#showScreen('map')
     this.map.render()
+    this.events.emit('map:shown')
   }
 }
 

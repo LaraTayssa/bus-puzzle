@@ -3,6 +3,8 @@ import { EventBus } from './core/EventBus.js'
 import { Game } from './core/Game.js'
 import { SaveData } from './core/SaveData.js'
 import { LEVELS } from './levels/index.js'
+import { setupAppUpdates } from './pwa/appUpdates.js'
+import { requestPersistentStorage } from './pwa/persistentStorage.js'
 import { GameUI } from './ui/GameUI.js'
 import { Stage } from './world/Stage.js'
 
@@ -61,6 +63,13 @@ async function boot() {
 
   ui.showMap()
   document.querySelector('#splash').remove()
+
+  // Versões novas só entram com o mapa aberto, nunca no meio de uma partida.
+  events.on('map:shown', setupAppUpdates(() => ui.onMap))
+
+  // Só pede proteção aos dados quando já existe progresso para proteger.
+  if (save.completedCount) requestPersistentStorage()
+  events.on('game:won', requestPersistentStorage)
 
   if (import.meta.env.DEV) window.__game = game
 }

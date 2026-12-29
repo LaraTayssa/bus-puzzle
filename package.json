@@ -10,7 +10,8 @@
     "verify:levels": "node scripts/verify-levels.mjs"
   },
   "devDependencies": {
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",
