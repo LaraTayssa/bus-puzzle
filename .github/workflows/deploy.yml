@@ -1,0 +1,63 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [master]
+
+# Sem permissões por padrão: cada etapa recebe só o que precisa.
+permissions: {}
+
+# Uma publicação por vez. A que está em andamento termina; se houver várias
+# esperando, só a mais recente é publicada.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verificar fases e gerar o jogo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar as 30 fases
+        run: npm run verify:levels
+
+      - name: Gerar a versão de produção
+        run: npm run build
+
+      - name: Enviar a pasta dist
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
